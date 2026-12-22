@@ -2,6 +2,7 @@ win+r
 cmd = open command promt
 control
 diskmgmt.msc = disk management
+eventvwr.msc =	Open Event Viewer
 sysdm.cpl = system perperties
 ncpa.cpl = nic cart show
 firewall.cpl = show firewall
