@@ -15,3 +15,15 @@ test-ADDSforestinstallation -domainname abc.com      = check domain name
      DRSM: admin@123
   Reconfig: admin@1234
             "y" : y
+
+create user
+*****************
+Get-LocalUser    = check the local user
+New-LocalUser -Name "rahul" -Password (Read-Host "Enter Password" -AsSecureString) = create a user
+Add-LocalGroupMember -Group "Administrators" -Member "rahul" = give administrator permission for rahul
+Get-LocalGroupMember -Group "Administrators" = Check administrator permission
+Get-LocalGroup   = check administrator group name 
+
+
+
+            
