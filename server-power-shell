@@ -1,3 +1,9 @@
+practise command powershell 
+*************************************
+get-help >> get-command >> get-service >> restart-service >> get-process 
+stop-process >> get-eventlog >> get-winevent >> get-computerinfo 
+
+
 get-windowsfeature = show all windows server feature
 get-Netipconfiguration  = show all server NIC cart show
 get-NetIPaddress   = show net ip address
@@ -15,6 +21,24 @@ test-ADDSforestinstallation -domainname abc.com      = check domain name
      DRSM: admin@123
   Reconfig: admin@1234
             "y" : y
+Get-NetRoute -DestinationPrefix "0.0.0.0/0"  = check default gateway
+Test-NetConnection 8.8.8.8 = check internet connection 
+Resolve-DnsName google.com = check dns 
+Get-NetTCPConnection = check open port
+Get-NetFirewallProfile = check firewall status
+Restart-NetAdapter -Name "Ethernet" = restart network adaptor 
+Test-NetConnection 192.168.1.10 -Port 8080   = check company webside 
+Get-Service \| Where-Object Status -eq Stopped = check stopped services
+Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* = check install software 
+Get-Process  = check running application 
+Get-EventLog -LogName System -Newest 20 = check event log 
+Get-ScheduledTask = check scheduled task 
+Get-Service TermService = check RDP  services 
+Get-NetFirewallProfile = check window firewall 
+Get-ComputerInfo   = check system information 
+Get-PhysicalDisk   = check disk heath 
+
+            
 
 create user
 *****************
@@ -23,6 +47,85 @@ New-LocalUser -Name "rahul" -Password (Read-Host "Enter Password" -AsSecureStrin
 Add-LocalGroupMember -Group "Administrators" -Member "rahul" = give administrator permission for rahul
 Get-LocalGroupMember -Group "Administrators" = Check administrator permission
 Get-LocalGroup   = check administrator group name 
+
+DESKTOP ISSUE POWERSHELL THROUGH RESOLVE 
+*********************************************
+1>INTERNET DONOT ACCESS 
+POWERSHELL + RUN AS ADMINISTRATOR 
+ipconfig /all    = check the ip configuration 
+ipconfig /release   = realease old ip 
+ipconfig /renew   = get a new ip
+ipconfig /flushdns = dns flush 
+ipconfig /registerdns 
+ping 8.8.8.8    = verify internet working or not 
+
+2>> Restart Print Spooler service
+Restart-Service -Name Spooler -Force    = restart print spooler
+Get-Service Spooler   = check servise status 
+Get-Process | Sort-Object CPU -Descending | Select-Object -First 10
+3>> check the disk space 
+Get-PSDrive -PSProvider FileSystem    = check disk space 
+Get-Volume    = check phisical disk information 
+
+4>> check running prosess 
+Get-Process | Sort-Object CPU -Descending | Select-Object -First 10   = check the running prosess 
+Get-Process chrome    = check spacific prosess 
+
+5>> chekc window servises 
+Get-Service    = check window servises 
+Get-Service wuauserv   = check window update
+Restart-Service wuauserv   = restart window update 
+
+6>> repair window systemfile     powershell + run as administrator 
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow 
+
+window server 2019 daily issu solve power shell 
+*********************************************************
+1>> check server update 
+(Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime
+
+2>> Check server CPU and RAM 
+Get-CimInstance Win32_Processor |
+Select-Object Name,LoadPercentage
+
+3>> check ram
+Get-CimInstance Win32_OperatingSystem |
+Select-Object TotalVisibleMemorySize,FreePhysicalMemory
+
+4>> restart IIS servise 
+Get-Service W3SVC   = check status 
+Restart-Service W3SVC = restart iis servises 
+Get-Service W3SVC  = verify iis servises 
+
+5>> check DNS server 
+Get-Service DNS = check dns servises 
+Resolve-DnsName google.com = 
+Restart-Service DNS   = restart dns 
+
+6>> Check Active Directory users
+Get-ADUser -Identity rahul
+Unlock-ADAccount -Identity rahul = Unlock an approved locked account
+Set-ADAccountPassword -Identity rahul -Reset = reset password 
+
+7>> check share folder 
+Get-Acl "C:\Company"
+Get-SmbShare  = check network share 
+Get-SmbShareAccess -Name "Company"  = check share access 
+
+8>> Check failed login events
+Get-WinEvent -FilterHashtable @{
+    LogName='Security'
+    ID=?
+} -MaxEvents 10
+
+9>> Check server shutdown reason
+Get-WinEvent -FilterHashtable @{
+    LogName='System'
+    ID=1074,6008,41
+} -MaxEvents 10
+
+
 
 
 
